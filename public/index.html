@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Gabriel Chung · Trace</title>
 <meta name="description" content="研究驅動的設計工作：把複雜的問題，轉化成能被理解與使用的系統。">
 <meta property="og:type" content="website">
@@ -11,61 +12,121 @@
 <meta property="og:image" content="https://personal-studio.gabrielchun336.workers.dev/og/trace-workroom-share-v3.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-<style>
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-top:72px;padding-bottom:64px;align-items:start}
-.hero h1{font-size:clamp(28px,3.2vw,36px);line-height:1.5;margin:0 0 22px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{color:var(--muted);font-size:15px;line-height:1.95;margin:0 0 28px;max-width:30em}
-.claim{margin:36px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:15px}
-.claim b{color:var(--accent);font-weight:500}
-.hero-copy{position:sticky;top:96px}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:48px}.hero-copy{position:static}}
-</style>
+<script>/* 在繪製前套用讀者設定，避免閃爍 */
+(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('trace-prefs')||'{}')}catch(e){}
+var dark=s.theme?s.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+d.dataset.theme=dark?'dark':'light'; if(s.lang==='en')d.lang='en'; if(s.size)d.dataset.size=s.size;
+var reduce=s.motion?s.motion==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;
+d.classList.add('js'); if(!reduce)d.classList.add('motion');})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v5/theme.css">
+<link rel="stylesheet" href="/assets/v5/layout.css">
 </head>
-<body data-page="home">
-<main>
-  <div class="hero">
-    <canvas id="bg-particles" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">● Independent research &amp; workflow practice</p>
-        <h1>你好，我是 Gabriel，<em>Trace</em> 是我的工作室。<br>我把複雜資訊整理成能使用的成果。</h1>
-        <p class="lead">我做研究、知識轉譯、互動設計與 AI 工作流程。這張圖是我正在追蹤的想法：它們從哪個視角出發、走到哪一步、最後長成了什麼。</p>
-        <div class="btns"><a class="btn primary" href="/work/">看案例</a><a class="btn ghost" href="/services/">我可以幫你做什麼 →</a></div>
-        <p class="claim">我不只替你整理好內容，<b>而是設計一套你之後能自己處理資訊的方法。</b></p>
-      </div>
-      <div id="graph"><p class="loading">讀取想法圖…</p></div>
-    </div>
-  </div>
+<body>
+<header class="top">
+<div class="grid">
+<a class="brand" href="/" aria-label="Trace 首頁">Trace<b>.</b></a>
+<nav class="nav" aria-label="主要導覽">
+<a class="lnk" href="/work/"><span data-l="zh">研究</span><span data-l="en">Research</span></a>
+<a class="lnk" href="/writing/"><span data-l="zh">札記</span><span data-l="en">Notes</span></a>
+<a class="lnk" href="#tools"><span data-l="zh">工具</span><span data-l="en">Tools</span></a>
+<a class="lnk" href="/services/"><span data-l="zh">找我</span><span data-l="en">Contact</span></a>
+</nav>
+<div class="prefs" role="group" aria-label="閱讀設定">
+<button class="pbtn" type="button" data-pref="lang" aria-pressed="false"><span data-l="zh">EN</span><span data-l="en">中文</span></button>
+<button class="pbtn" type="button" data-pref="theme" aria-pressed="false" aria-label="切換深淺色"><span data-l="zh">深色</span><span data-l="en">Dark</span></button>
+<button class="pbtn" type="button" data-pref="motion" aria-pressed="false"><span data-l="zh">動效關</span><span data-l="en">Motion off</span></button>
+</div>
+</div>
+</header>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="block-head"><div><p class="eyebrow">01 / Selected work</p><h2 class="serif">每個案例，都從一個問題開始。</h2></div><a class="more" href="/work/">全部案例 →</a></div>
-      <div class="cases two" id="featured"><p class="loading">讀取案例…</p></div>
-    </div>
-  </section>
+<main id="top">
+<div class="story" id="story">
+<div class="trace-layer" aria-hidden="true">
+<svg id="trace-svg"><path id="trace-path" class="trace-path" pathLength="1"/><g id="trace-nodes"></g></svg>
+</div>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="block-head"><div><p class="eyebrow">02 / Idea log</p><h2 class="serif">想法日誌</h2></div><a class="more" href="/writing/">全部札記 →</a></div>
-      <ul class="log" id="log"><li class="loading">讀取札記…</li></ul>
-    </div>
-  </section>
+<section class="hero" data-anchor="start">
+<span class="bg-coord" data-depth="18" style="top:14vh;left:5vw">FIG.00 — TRACE</span>
+<span class="bg-coord" data-depth="28" style="top:6vh;right:5vw">01 / 03</span>
+<div class="grid">
+<p class="fig tag" data-in><span data-l="zh">Gabriel Chung 的研究筆記<br>2026 冬 · 台灣</span><span data-l="en">Research notes by Gabriel Chung<br>Winter 2026 · Taiwan</span></p>
+<h1 class="wordmark" data-in data-depth="12">Trace<b id="origin">.</b></h1>
+<p class="manifesto" data-in data-anchor="hero"><span data-l="zh">一件事發生了，我去找它留下的痕跡。</span><span data-l="en">Something happened. I went looking for the traces it left.</span></p>
+<div class="meta tag" data-in>
+<span data-l="zh">卡牌遊戲社群 · 規則與 AI · 研究方法</span><span data-l="en">Card game communities · Rules &amp; AI · Method</span>
+<span><span data-l="zh">往下捲，沿著紅線讀</span><span data-l="en">Scroll and follow the red line</span> ↓</span>
+</div>
+</div>
+</section>
+
+<section class="act method" aria-labelledby="m-h">
+<div class="grid">
+<p class="tag head" style="margin-bottom:18px">02 / <span data-l="zh">方法</span><span data-l="en">Method</span></p>
+<h2 id="m-h" class="head" data-anchor="method"><span data-l="zh">每一段，都說清楚它是哪一種。</span><span data-l="en">Every paragraph says what kind of claim it is.</span></h2>
+<p class="lead"><span data-l="zh">原話、截圖、條款、討論串。我把它們排好，分開哪些查得到、哪些是我的判斷、哪些還沒有答案。你可以不同意我的推論，但你看得出它是推論。</span><span data-l="en">Quotes, screenshots, rules, threads. I lay them out and separate what can be checked, what is my judgement, and what is still open. You may disagree with an inference, but you will always see that it is one.</span></p>
+<div class="marks" data-anchor="marks">
+<div><span class="mark mark--fact"><span data-l="zh">事實</span><span data-l="en">FACT</span></span><p><span data-l="zh">有來源，點得到。</span><span data-l="en">Sourced. You can click it.</span></p><small><span data-l="zh">單實線</span><span data-l="en">single line</span></small></div>
+<div><span class="mark mark--inference"><span data-l="zh">推論</span><span data-l="en">INFERENCE</span></span><p><span data-l="zh">我的判斷，可以不同意。</span><span data-l="en">My reading. Open to disagreement.</span></p><small><span data-l="zh">雙實線</span><span data-l="en">double line</span></small></div>
+<div><span class="mark mark--pending"><span data-l="zh">待確認</span><span data-l="en">PENDING</span></span><p><span data-l="zh">還沒查到，先講清楚。</span><span data-l="en">Not yet found. Said out loud.</span></p><small><span data-l="zh">虛線</span><span data-l="en">dashed line</span></small></div>
+</div>
+</div>
+</section>
+
+<section class="act feature" id="feature" aria-labelledby="f-h">
+<div class="grid">
+<p class="tag label">03 / <span data-l="zh">研究報告 · CASE-08 · 撰寫中</span><span data-l="en">Research · CASE-08 · In progress</span></p>
+<figure class="figure" data-anchor="figure" style="margin:0">
+<svg id="fig01" viewBox="0 0 1000 380" role="img" aria-label="示意圖：事件軌跡與規則軌跡，規則在事件之後才出現">
+<g font-family="IBM Plex Mono, monospace" font-size="13">
+<text x="40" y="44" fill="var(--ink-2)">FIG.01</text>
+<text x="40" y="132" fill="var(--ink-2)"><tspan data-l="zh">事件</tspan><tspan data-l="en">EVENT</tspan></text>
+<text x="40" y="272" fill="var(--ink-2)"><tspan data-l="zh">規則</tspan><tspan data-l="en">RULE</tspan></text>
+</g>
+<path class="fig-line" d="M130 128 L940 128" stroke="var(--line)"/>
+<path class="fig-line" d="M130 268 L640 268" stroke="var(--edge)" stroke-dasharray="6 8"/>
+<path class="fig-line" d="M640 268 L940 268" stroke="var(--line)"/>
+<text x="652" y="300" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink-2)"><tspan data-l="zh">規則在這裡才被看見</tspan><tspan data-l="en">the rule becomes visible here</tspan></text>
+</svg>
+</figure>
+<p class="figcap tag"><span data-l="zh">FIG.01　示意圖，不是資料。點的位置不代表真實時間。</span><span data-l="en">FIG.01　Illustration, not data. Positions are not real timestamps.</span></p>
+<h2 id="f-h" class="title" data-anchor="feature"><span data-l="zh">規約為什麼只在事後出現？一場 AI 爬分事件的脈絡</span><span data-l="en">Why do rules only appear afterwards? Tracing an AI ladder incident</span></h2>
+<p class="sum"><span data-l="zh">一位玩家用自製的人機混合系統登上天梯前段，被截圖識破後道歉。這份報告追的不是「他有沒有作弊」，而是規則為什麼要等事情發生才被看見。</span><span data-l="en">A player climbed the ladder with a self-built human–AI hybrid system and apologised after screenshots gave it away. This report does not ask whether he cheated. It asks why the rule only became visible after the fact.</span></p>
+<p class="go"><span class="tag"><span data-l="zh">撰寫中，寫好會放在這裡。</span><span data-l="en">In progress. It will appear here.</span></span>　<a class="lnk" href="/work/"><span data-l="zh">先看其他研究</span><span data-l="en">See other research</span> <span class="arr">→</span></a></p>
+
+<ol class="timeline" id="timeline" aria-label="近期痕跡">
+<li data-anchor="t1"><span class="tag">2026.12</span><div><span class="t"><span data-l="zh">規約為什麼只在事後出現？</span><span data-l="en">Why do rules only appear afterwards?</span></span><p class="d"><span class="state" aria-hidden="true"></span><span data-l="zh">研究報告 · 撰寫中</span><span data-l="en">Report · In progress</span></p></div></li>
+<li data-anchor="t2"><span class="tag">2026.11.04</span><div><a class="t lnk" href="/writing/" style="color:var(--ink)"><span data-l="zh">為什麼我不想再建立另一個第二大腦？</span><span data-l="en">Why I don't want another second brain</span></a><p class="d"><span class="state" aria-hidden="true"></span><span data-l="zh">札記 · 撰寫中</span><span data-l="en">Note · In progress</span><span data-l="en" class="tag"> · 中文 only</span></p></div></li>
+<li data-anchor="t3"><span class="tag">2026.11.04</span><div><a class="t lnk" href="/writing/" style="color:var(--ink)"><span data-l="zh">AI 時代，為什麼定義問題比學會工具更重要？</span><span data-l="en">Why defining the problem matters more than learning the tool</span></a><p class="d"><span class="state" aria-hidden="true"></span><span data-l="zh">札記 · 撰寫中</span><span data-l="en">Note · In progress</span><span data-l="en" class="tag"> · 中文 only</span></p></div></li>
+</ol>
+</div>
+</section>
+</div>
+
+<section id="tools"><div class="grid"><p class="tools"><span class="tag" style="display:block;margin-bottom:10px">04 / <span data-l="zh">工具箱</span><span data-l="en">Toolbox</span></span><span id="tool-names">Control Room · Next Stop Live · Observer Engine · Global Project Overview</span> · <a class="lnk" href="/work/"><span data-l="zh">看全部 <span class="tool-n">7</span> 個</span><span data-l="en">All <span class="tool-n">7</span></span> <span class="arr">→</span></a></p></div></section>
+
+<section class="letter" id="letter"><div class="grid"><div>
+<p class="tag" style="color:var(--letter-link);margin-bottom:24px"><span data-l="zh">寫在最後</span><span data-l="en">A last note</span></p>
+<p><span data-l="zh">這裡的研究都公開、免費。如果某一篇幫你省了時間，可以到 <a href="https://ko-fi.com/chengchunhonggabrielchun">Ko-fi 請我喝杯咖啡</a>，留言告訴我你想看哪個題目。</span><span data-l="en">Everything here is free to read. If a piece saved you time, you can <a href="https://ko-fi.com/chengchunhonggabrielchun">buy me a coffee on Ko-fi</a> and tell me what you'd like me to look into next.</span></p>
+<p><span data-l="zh">如果你手上也有一件想查清楚的事，可以 <a href="/services/">寫信給我</a>。我們先談範圍，再決定要不要做。</span><span data-l="en">If you have something you want traced properly, <a href="/services/">write to me</a>. We agree on the scope first.</span></p>
+<p style="color:#B5AEA3">— Gabriel</p>
+</div></div></section>
 </main>
-<script type="module">
-import { load, caseCard, logItem, fail } from '/assets/site.js';
-import { mountIdeaGraph, mountBackground } from '/assets/idea-graph.js';
-mountBackground(document.getElementById('bg-particles'));
-const g = document.getElementById('graph');
-load('ideas.json').then(d => mountIdeaGraph(g, d)).catch(e => fail(g, e));
-const f = document.getElementById('featured');
-load('cases.json').then(cs => f.innerHTML = cs.filter(c => c.featured).map(caseCard).join('')).catch(e => fail(f, e));
-const l = document.getElementById('log');
-Promise.all([load('writing.json'), load('ideas.json')]).then(([ws, d]) => l.innerHTML = ws.slice(0, 3).map(w => logItem(w, d.ideas)).join('')).catch(e => fail(l, e));
-</script>
+
+<footer class="foot"><div class="grid">
+<span class="l">© 2026 Trace · Gabriel Chung · <a class="lnk" href="/about/"><span data-l="zh">關於</span><span data-l="en">About</span></a> · <span data-l="zh">本站不使用追蹤</span><span data-l="en">No tracking</span></span>
+<span class="r"><button class="pbtn" type="button" data-pref="lang" aria-pressed="false"><span data-l="zh">English</span><span data-l="en">中文</span></button><button class="pbtn" type="button" data-pref="size" aria-pressed="false"><span data-l="zh">大字</span><span data-l="en">Larger text</span></button></span>
+</div></footer>
+
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/v5/motion.js"></script>
+<script>/* 工具箱一行：跟 cases.json 同步 */
+fetch('/content/cases.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(cs){
+  var pick=cs.filter(function(c){return c.featured}).concat(cs.filter(function(c){return !c.featured})).slice(0,4);
+  document.getElementById('tool-names').textContent=pick.map(function(c){return c.title}).join(' · ');
+  document.querySelectorAll('.tool-n').forEach(function(e){e.textContent=cs.length});
+}).catch(function(){});</script>
 </body>
 </html>

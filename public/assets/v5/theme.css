@@ -1,0 +1,48 @@
+/* Trace v5 · theme — 色票沿用 v2.1（紅色只屬於紅線與連結） */
+:root{
+  color-scheme: light;
+  --paper:#F4F0E8; --paper-2:#FBF8F2; --ink:#1F1E1C; --ink-2:#5A5650; --line:#D8D1C6; --edge:#8C857B;
+  --accent:#A94E3E; --accent-strong:#873E32;
+  --fact:#3F6A3B; --inference:#805719; --pending:#6E6A64;
+  --letter-bg:#1F1E1C; --letter-ink:#EDE7DC; --letter-link:#F0B4A2;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans TC",ui-monospace,monospace;
+  --fs-body:18px; --lh-body:1.9;
+  /* 字級階層：7 級，中文為主 */
+  --t-display:clamp(84px,14vw,224px);   /* 字標 Trace. */
+  --t-statement:clamp(22px,2.1vw,30px); /* 首屏一句宣言 */
+  --t-h1:clamp(30px,3.1vw,44px);        /* 研究標題 */
+  --t-h2:clamp(24px,2.3vw,34px);        /* 段落大標 */
+  --t-h3:clamp(18px,1.45vw,21px);       /* 列表項目標題 */
+  --t-ui:15px;                          /* 介面、說明 */
+  --t-label:12.5px;                     /* 日期、編號、標記（最小字） */
+}
+@media (max-width:760px){:root{--fs-body:17px}}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#1C1B19; --paper-2:#24221F; --ink:#EDE9E4; --ink-2:#A6A19A; --line:#403C36; --edge:#7A746B;
+  --accent:#D98670; --accent-strong:#E9A08B;
+  --fact:#9EBD99; --inference:#D6B375; --pending:#AAA59C;
+  --letter-bg:#11110F; --letter-ink:#EDE7DC; --letter-link:#F0B4A2;
+}
+:root[data-size="l"]{--fs-body:20px;--t-ui:16.5px;--t-h3:clamp(20px,1.6vw,23px)}
+html{background:var(--paper);color:var(--ink);transition:background-color .2s ease,color .2s ease}
+body{margin:0;font-family:var(--sans);font-size:var(--t-ui);line-height:1.8;-webkit-font-smoothing:antialiased}
+/* 語言：只顯示目前語言 */
+html[lang="zh-Hant"] [data-l="en"], html[lang="en"] [data-l="zh"]{display:none!important}
+/* 連結：底線從文字起點延伸，箭頭移動 4px */
+.lnk{color:var(--accent);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s ease,color .2s ease;padding-bottom:2px}
+.lnk:hover,.lnk:focus-visible{background-size:100% 1px;color:var(--accent-strong)}
+.lnk .arr{display:inline-block;transition:transform .18s ease}
+.lnk:hover .arr,.lnk:focus-visible .arr{transform:translateX(4px)}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* 研究記號：去掉顏色也能靠線型分辨 */
+.mark{display:inline-block;padding:2px 8px;font-family:var(--mono);font-size:var(--t-label);font-weight:500;line-height:1.5}
+.mark--fact{color:var(--fact);border:1px solid currentColor}
+.mark--inference{color:var(--inference);border:3px double currentColor}
+.mark--pending{color:var(--pending);border:1px dashed currentColor}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+h1,h2,.title,.manifesto{text-wrap:balance}
+p,li{text-wrap:pretty}

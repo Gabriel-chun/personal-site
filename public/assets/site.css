@@ -1,23 +1,24 @@
-/* 視覺系統沿用 Trace Workroom：暖米底、磚紅、DM Sans＋Noto Sans TC、IBM Plex Mono */
+/* 視覺系統：Trace v5（色票 v2.1，Noto Serif TC＋Noto Sans TC＋IBM Plex Mono）。首頁用 assets/v5/，其餘頁沿用這份 */
 :root{
-  --paper:#F7F4F0; --side:#F0EBE5; --ink:#242321; --muted:#74716C;
-  --line:#DED9D3; --card:#FFFDFB; --accent:#A94E3E; --accent-strong:#873E32; --accent-soft:#EFE1DB;
+  --paper:#F4F0E8; --side:#EEE8DE; --ink:#1F1E1C; --muted:#5A5650;
+  --line:#D8D1C6; --card:#FBF8F2; --accent:#A94E3E; --accent-strong:#873E32; --accent-soft:#EFE1DB;
   --shadow:0 18px 50px rgba(53,40,28,.045);
   --s-observe:#B9B4AD; --s-research:#D3A08F; --s-prototype:#A94E3E; --s-published:#242321;
   --live:#5E8A5A; --maxw:1080px;
-  --font:"DM Sans","Noto Sans TC",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --font:"Noto Sans TC",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --mono:"IBM Plex Mono","Noto Sans TC",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#1C1B19; --side:#24221F; --ink:#EDE9E4; --muted:#A6A19A;
-    --line:#36332F; --card:#23211E; --accent:#D98670; --accent-strong:#E9A08B; --accent-soft:#3A2A25;
+    --line:#403C36; --card:#24221F; --accent:#D98670; --accent-strong:#E9A08B; --accent-soft:#3A2A25;
     --s-observe:#5C5852; --s-research:#9A6556; --s-prototype:#D98670; --s-published:#EDE9E4; --live:#8DB889;
   }
 }
 :root[data-theme="dark"]{
   --paper:#1C1B19; --side:#24221F; --ink:#EDE9E4; --muted:#A6A19A;
-  --line:#36332F; --card:#23211E; --accent:#D98670; --accent-strong:#E9A08B; --accent-soft:#3A2A25;
+  --line:#403C36; --card:#24221F; --accent:#D98670; --accent-strong:#E9A08B; --accent-soft:#3A2A25;
   --s-observe:#5C5852; --s-research:#9A6556; --s-prototype:#D98670; --s-published:#EDE9E4; --live:#8DB889;
 }
 *{box-sizing:border-box}
@@ -25,9 +26,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);l
 a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-/* 標題層級（Trace）：無襯線、600、字距收緊 */
-.serif,h1,h2,h3,h4{font-family:var(--font);font-weight:600;letter-spacing:-.028em}
-h3,h4{letter-spacing:-.014em}
+/* 標題層級（Trace v5）：襯線、中文不斷詞 */
+.serif,h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
+h3,h4{font-weight:500}
 .mono{font-family:var(--mono)}
 .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 .muted{color:var(--muted)}
@@ -164,3 +165,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 .flow4 div{padding:18px 16px 0 0}.flow4 .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
 .flow4 h3{font-size:16px;margin:4px 0 6px}.flow4 p{font-size:13.5px;color:var(--muted);margin:0}
 @media (max-width:820px){.flow4{grid-template-columns:1fr}.svc li{grid-template-columns:1fr;gap:4px}}
+
+/* v5 字標：Trace. */
+.brand .wm{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.brand .wm b{color:var(--accent);font-weight:900}

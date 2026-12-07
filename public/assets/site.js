@@ -10,14 +10,14 @@ export function load(name){
   return cache.get(name);
 }
 
-const NAV = [['work','作品','/work/'],['writing','札記','/writing/'],['services','合作','/services/'],['about','關於','/about/']];
+const NAV = [['work','研究','/work/'],['writing','札記','/writing/'],['services','找我','/services/'],['about','關於','/about/']];
 
 function header(){
   const page = document.body.dataset.page;
   const el = document.createElement('header');
   el.className = 'top';
   el.innerHTML = `<div class="wrap">
-    <a class="brand" href="/" aria-label="Gabriel Chung · Trace 首頁"><span class="mark" aria-hidden="true">t</span><span><b>Gabriel Chung <span>· Trace</span></b><small>Research · Design · Systems</small></span></a>
+    <a class="brand" href="/" aria-label="Trace 首頁"><span class="wm">Trace<b>.</b></span><small>Gabriel Chung</small></a>
     <nav class="nav" aria-label="主要導覽">
       <ul id="nav-list">${NAV.map(([id,label,href]) => `<li><a href="${href}"${id===page?' aria-current="page"':''}>${label}</a></li>`).join('')}</ul>
       <button class="icon-btn" id="theme-btn" aria-label="切換深淺色">◐</button>
@@ -29,7 +29,7 @@ function header(){
     const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = cur === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    try{ localStorage.setItem('theme', next); }catch(e){}
+    try{ const s = JSON.parse(localStorage.getItem('trace-prefs')||'{}'); s.theme = next; localStorage.setItem('trace-prefs', JSON.stringify(s)); }catch(e){}
   });
   const mb = el.querySelector('#menu-btn'), list = el.querySelector('#nav-list');
   mb.addEventListener('click', () => {
@@ -43,7 +43,8 @@ function footer(){
   f.innerHTML = `<div class="wrap"><span>© 2026 Gabriel Chung · Trace · 內容來源：GitHub</span><span>本站不使用追蹤，也不蒐集訪客個人資料。</span></div>`;
   document.body.append(f);
 }
-try{ const t = localStorage.getItem('theme'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+// 深淺色跟首頁共用 trace-prefs（舊的 theme 鍵作為後備）
+try{ const t = JSON.parse(localStorage.getItem('trace-prefs')||'{}').theme || localStorage.getItem('theme'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
 header(); footer();
 
 export const STATUS = {observe:'觀察', research:'研究中', prototype:'原型', published:'已發表'};
