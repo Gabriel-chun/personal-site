@@ -150,7 +150,8 @@
   /* ---------- 動效 ---------- */
   function setupMotion() {
     if (mm) { mm.revert(); mm = null; }
-    if (!window.gsap || !motionOn()) { // 靜態：全部可見、紅線完整
+    if (!window.gsap || !motionOn()) { // 靜態：全部可見、紅線完整（GSAP 沒載到也一樣）
+      d.classList.remove('motion');
       document.querySelectorAll('[data-in]').forEach(function (e) { e.style.opacity = ''; e.style.transform = ''; });
       proxy.p = 1; proxy.base = 1; paint(); return;
     }
