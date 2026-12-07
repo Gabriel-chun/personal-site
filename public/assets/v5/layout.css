@@ -1,0 +1,85 @@
+/* Trace v5 · layout — 12 欄 / 4 欄 */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;max-width:1520px;margin:0 auto;padding:0 5vw}
+@media (max-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;padding:0 22px}}
+.mono{font-family:var(--mono)}
+.tag{font-family:var(--mono);font-size:var(--t-label);letter-spacing:.08em;color:var(--ink-2)}
+
+/* 頁首 */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px)}
+.top .grid{align-items:center;min-height:64px}
+.brand{grid-column:1/4;font-family:var(--serif);font-weight:900;font-size:22px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--accent)}
+.nav{grid-column:4/10;display:flex;gap:28px;font-family:var(--mono);font-size:13.5px}
+.nav a{color:var(--ink)}
+.prefs{grid-column:10/13;display:flex;justify-content:flex-end;gap:6px}
+.pbtn{font:500 12.5px var(--mono);color:var(--ink);background:none;border:1px solid var(--edge);min-height:36px;min-width:44px;padding:0 10px;cursor:pointer}
+.pbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-width:760px){.brand{grid-column:1/3}.nav{display:none}.prefs{grid-column:3/5}}
+
+/* 紅線圖層 */
+.story{position:relative}
+.trace-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
+.trace-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trace-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.node{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);transform:scale(.4);opacity:0;transition:transform .3s ease,opacity .3s ease;z-index:2}
+.node.on{transform:scale(1);opacity:1}
+.node.solid{background:var(--accent)}
+.story section{position:relative;z-index:3}
+
+/* 第一幕：首屏 */
+.hero{min-height:calc(100vh - 64px);display:flex;align-items:flex-start;padding:11vh 0 16vh;box-sizing:border-box}
+.hero .grid{width:100%;row-gap:0}
+.hero .fig{grid-column:9/13;text-align:right;margin:0 0 3vh}
+.wordmark{grid-column:2/13;margin:0;font-family:var(--serif);font-weight:900;font-size:var(--t-display);line-height:.9;letter-spacing:-.035em}
+.wordmark b{color:var(--accent)}
+.manifesto{grid-column:4/11;margin:36px 0 0;font-family:var(--serif);font-weight:500;font-size:var(--t-statement);line-height:1.6}
+.hero .meta{grid-column:4/13;margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.bg-coord{position:absolute;font-family:var(--mono);font-size:var(--t-label);color:var(--ink-2);z-index:0}
+@media (max-width:760px){.wordmark{grid-column:1/5}.manifesto,.hero .meta{grid-column:1/5}.hero .fig{grid-column:1/5;text-align:left}}
+
+/* 第二幕：方法 */
+.act{padding:18vh 0}
+.act h2{margin:0;font-family:var(--serif);font-weight:700;font-size:var(--t-h2);line-height:1.45}
+.method .head{grid-column:3/10}
+.method .lead{grid-column:3/9;max-width:34em;margin:28px 0 0;font-family:var(--serif);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+.marks{grid-column:3/12;margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--ink);padding-top:24px}
+.marks p{margin:14px 0 0;font-size:var(--t-ui)}
+.marks small{display:block;margin-top:6px;color:var(--ink-2);font-size:13px}
+@media (max-width:760px){.method .head,.method .lead,.marks{grid-column:1/5}.marks{grid-template-columns:1fr;gap:24px}}
+
+/* 第三幕：主打研究＋時間軸 */
+.feature .label{grid-column:3/13;margin-bottom:20px}
+.feature .figure{grid-column:3/13;border:1px solid var(--edge);background:var(--paper-2);position:relative}
+.feature .figure svg{display:block;width:100%;height:auto}
+.feature .figcap{grid-column:3/9;margin-top:10px}
+.feature .title{grid-column:3/10;margin:48px 0 0;font-family:var(--serif);font-weight:700;font-size:var(--t-h1);line-height:1.45}
+.feature .title a{color:var(--ink);text-decoration:none}
+.feature .sum{grid-column:3/9;margin:20px 0 0;font-family:var(--serif);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2)}
+.feature .go{grid-column:3/9;margin-top:24px;font-family:var(--mono);font-size:14px}
+.fig-line{fill:none;stroke-width:1.5}
+.timeline{grid-column:3/11;margin-top:18vh;list-style:none;padding:0}
+.timeline li{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.timeline li:last-child{border-bottom:1px solid var(--line)}
+.timeline .t{font-family:var(--serif);font-size:var(--t-h3);font-weight:500;color:var(--ink);text-decoration:none}
+.timeline .d{font-size:13.5px;color:var(--ink-2);margin:2px 0 0}
+.state{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);margin-right:8px;vertical-align:0}
+.state.pub{background:var(--accent)} .state.obs{border-style:dashed}
+@media (max-width:760px){.feature .label,.feature .figure,.feature .figcap,.feature .title,.feature .sum,.feature .go,.timeline{grid-column:1/5}.timeline li{grid-template-columns:1fr;gap:4px}}
+
+/* 尾段（之後再細做）：工具一行、信、頁尾 */
+.tools{grid-column:3/11;font-family:var(--serif);font-size:var(--fs-body);line-height:2.1;color:var(--ink-2);padding:10vh 0}
+.letter{background:var(--letter-bg);color:var(--letter-ink);border-top:2px solid var(--accent)}
+.letter .grid>div{grid-column:4/10;padding:14vh 0}
+.letter p{font-family:var(--serif);font-size:calc(var(--fs-body) + 1px);line-height:2.05;margin:0 0 18px}
+.letter a{color:var(--letter-link)}
+@media (max-width:760px){.tools,.letter .grid>div{grid-column:1/5}}
+.foot .grid{padding-top:28px;padding-bottom:28px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);align-items:center}
+.foot .l{grid-column:1/7}.foot .r{grid-column:7/13;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@media (max-width:760px){.foot .l,.foot .r{grid-column:1/5;justify-content:flex-start}}
+
+/* 進場前狀態只在 JS 啟用且允許動效時生效 */
+.js.motion .hero [data-in]{opacity:0;transform:translateY(16px)}
+.tnode{fill:var(--paper);stroke:var(--accent);stroke-width:2;opacity:0;transition:opacity .25s ease}
+.tnode.solid{fill:var(--accent)} .tnode.on{opacity:1}
+@media (max-width:760px){.bg-coord{display:none}}
+html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] .manifesto,html[lang="zh-Hant"] .timeline .t{word-break:keep-all;overflow-wrap:anywhere}
