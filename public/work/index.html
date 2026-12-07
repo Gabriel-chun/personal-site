@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work · Gabriel Chung · Trace</title>
+<title>研究 · Gabriel Chung · Trace</title>
+<script src="/assets/v5/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v5/theme.css">
+<link rel="stylesheet" href="/assets/v5/layout.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body data-page="work">
-<main class="wrap">
-  <div class="page-head"><p class="eyebrow">Work · 案例</p><h1 class="serif">問題 → 方法 → 證據</h1>
-  <p>每個案例都標出它現在的狀態、用了什麼方法，以及哪些地方還沒驗證。</p></div>
-  <div class="cases" id="list" style="padding-bottom:80px"><p class="loading">讀取案例…</p></div>
-</main>
-<script type="module">
+<main class="sub" id="main"><div class="grid" id="view"><div class="page-head"><p class="eyebrow">研究 · Research</p><h1>問題 → 方法 → 證據</h1><p>每個案例都標出它現在的狀態、用了什麼方法，以及哪些地方還沒驗證。</p></div><div class="cases" id="list"><p class="loading">讀取案例…</p></div></div></main>
+<script type="module" blocking="render">
 import { load, caseCard, fail } from '/assets/site.js';
 const el = document.getElementById('list');
-load('cases.json').then(cs => el.innerHTML = cs.map(caseCard).join('')).catch(e => fail(el, e));
+await load('cases.json').then(cs => el.innerHTML = cs.map(caseCard).join('')).catch(e => fail(el, e));
 </script>
 </body>
 </html>

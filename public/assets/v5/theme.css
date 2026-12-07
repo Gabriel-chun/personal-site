@@ -46,3 +46,18 @@ html[lang="zh-Hant"] [data-l="en"], html[lang="en"] [data-l="zh"]{display:none!i
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 h1,h2,.title,.manifesto{text-wrap:balance}
 p,li{text-wrap:pretty}
+
+/* 頁面切換（跨頁 View Transitions）：頁首不動，內容淡出再淡入。
+   不支援的瀏覽器退回載入時淡入；動效關閉時完全不動。 */
+@view-transition{navigation:auto}
+.top{view-transition-name:top}
+main.sub{view-transition-name:page}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-group(top){animation-duration:0s}
+::view-transition-old(page){animation:vt-out .16s ease both}
+::view-transition-new(page){animation:vt-in .34s cubic-bezier(.2,.7,.2,1) .06s both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+html:not(.motion)::view-transition-group(*),html:not(.motion)::view-transition-old(*),html:not(.motion)::view-transition-new(*){animation:none!important}
+@supports not selector(::view-transition){.motion main.sub{animation:vt-in .4s cubic-bezier(.2,.7,.2,1) both}}
+.lnk[aria-current="page"]{background-size:100% 1px}
