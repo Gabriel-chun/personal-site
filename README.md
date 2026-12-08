@@ -30,3 +30,7 @@ npx wrangler dev --port 8788
 ## 部署
 
 push 到 `main` 由 Cloudflare Workers Builds 自動部署（worker：`personal-studio`）。手動部署：`npx wrangler deploy`。
+
+## 舊作品集
+
+`gabriel-chung-portfolio`（第一版作品集，Base44＋Vercel）已併進本站並封存為唯讀：Observer Engine 與 Knock Knock 兩篇公開案例搬進 `cases.json`（CASE-03、CASE-09）。舊站的研究脈絡 `archive/`、年度追蹤 `tracking/` 留在那個 repo，沒有搬過來。
