@@ -70,19 +70,24 @@
     "statusLabel": "迭代中",
     "domain": "決策研究 · 實戰驗證",
     "question": "如何把實戰中的觀察，變成可以重複使用、也能被核對的決策方法？",
-    "method": "牌表輸入 → 對照 Scryfall 核對 → 人工確認 → 保存成不可變的快照。",
+    "method": "牌表輸入 → 對照 Scryfall 核對 → 人工確認 → 保存成不可變的快照，再拆成牌組、模型、情境、推理、歷史五層。語言模型在工具外執行，用複製／匯入 JSON 的方式接回，讓推理格式不綁定任何一家模型。",
     "evidence": [
       "來自競技卡牌實戰：MTG Arena Mythic #1、實體 RCQ 資格",
-      "跨 MTG、Origins、Hearthstone、Shadowverse、Riftbound 的經驗"
+      "跨 MTG、Origins、Hearthstone、Shadowverse、Riftbound 的經驗",
+      "事實、模型推論、長期記憶分開存放：模型提出的策略只是「候選記憶」，要本人接受才會留下",
+      "V0.1 架構：牌組快照、牌組模型、情境來源、推理紀錄、候選記憶五種物件"
     ],
     "flow": [
-      "牌表",
-      "Scryfall 核對",
-      "人工確認",
-      "快照"
+      "牌組",
+      "模型",
+      "情境",
+      "推理",
+      "歷史"
     ],
     "limits": [
-      "目前以卡牌為主，其他領域的適用性還沒驗證"
+      "目前以 MTG 為主，其他遊戲與領域的適用性還沒驗證",
+      "還沒直接串模型 API，也沒有自動找情境、比較模型或雲端存檔",
+      "公開說明只放架構與虛構範例，不含私人牌表、筆記與推理紀錄"
     ],
     "links": [
       {
@@ -208,6 +213,39 @@
       {
         "label": "完整案例簡報",
         "href": "/work/gpo/"
+      }
+    ]
+  },
+  {
+    "id": "knock-knock",
+    "code": "CASE-09",
+    "featured": false,
+    "title": "Knock Knock",
+    "status": "iterate",
+    "statusLabel": "迭代中",
+    "domain": "求職研究 · 能力定位",
+    "question": "一個人實際做得到的事，和求職市場讀到的能力，要怎麼對得起來？",
+    "method": "準備職缺說明與工作脈絡 → 產生給外部語言模型的結構化提示 → 匯入模型回傳的 JSON 檢查結果 → 用 Knock Map 整理定位與下一步素材。介面本身不呼叫 AI，也不會自動投遞。",
+    "evidence": [
+      "V0.3.1 原型：React＋Vite，草稿只存在瀏覽器本機",
+      "每條職缺要求都對到一項具體證據，並標出「待查證」",
+      "最後的決定留給本人：投遞、保留、放棄、需要查證"
+    ],
+    "flow": [
+      "職缺說明",
+      "結構化提示",
+      "匯入 JSON",
+      "Knock Map"
+    ],
+    "limits": [
+      "自動蒐集、來源查證、持續追蹤都還是研究方向，不是已完成功能",
+      "瀏覽器本機儲存不是加密保險箱",
+      "研究方向受 Mads Lorentzen 的 ai-job-search 啟發，未複製其程式碼"
+    ],
+    "links": [
+      {
+        "label": "啟發來源",
+        "href": "https://github.com/MadsLorentzen/ai-job-search"
       }
     ]
   }
